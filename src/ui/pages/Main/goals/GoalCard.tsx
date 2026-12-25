@@ -1,4 +1,6 @@
+
 import React from 'react'
+import { Emoji } from 'emoji-mart'
 import styled from 'styled-components'
 import { selectGoalsMap } from '../../../../store/goalsSlice'
 import { useAppDispatch, useAppSelector } from '../../../../store/hooks'
@@ -23,12 +25,16 @@ export default function GoalCard(props: Props) {
     dispatch(setIsOpenRedux(true))
   }
 
-  const asLocaleDateString = (date: Date) => new Date(date).toLocaleDateString()
+  const asLocaleDateString = (date: Date) =>
+    new Date(date).toLocaleDateString()
 
   return (
     <Container key={goal.id} onClick={onClick}>
       <TargetAmount>${goal.targetAmount}</TargetAmount>
       <TargetDate>{asLocaleDateString(goal.targetDate)}</TargetDate>
+      <GoalIcon>
+        <Emoji emoji={goal.icon || 'moneybag'} size={48} />
+      </GoalIcon>
     </Container>
   )
 }
@@ -43,9 +49,9 @@ const Container = styled(Card)`
   margin-left: 2rem;
   margin-right: 2rem;
   border-radius: 2rem;
-
   align-items: center;
 `
+
 const TargetAmount = styled.h2`
   font-size: 2rem;
 `
@@ -53,4 +59,9 @@ const TargetAmount = styled.h2`
 const TargetDate = styled.h4`
   color: rgba(174, 174, 174, 1);
   font-size: 1rem;
+`
+
+const GoalIcon = styled.div`
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 `
